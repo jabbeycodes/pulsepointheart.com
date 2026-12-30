@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Navbar from '@/components/Navbar'
 import Hero from '@/components/Hero'
 import CommunityStatementCallout from '@/components/CommunityStatementCallout'
+import SedaliaExpansionCallout from '@/components/SedaliaExpansionCallout'
 import WhyPulsePoint from '@/components/WhyPulsePoint'
 import HomeServiceCards from '@/components/HomeServiceCards'
 import PremiumCareSection from '@/components/PremiumCareSection'
@@ -26,6 +27,7 @@ export default function HomePage() {
       <Navbar />
       <main>
         <Hero />
+        <SedaliaExpansionCallout />
         <CommunityStatementCallout />
         <WhyPulsePoint />
         <HomeServiceCards />

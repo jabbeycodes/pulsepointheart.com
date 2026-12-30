@@ -41,6 +41,36 @@ function staticEditorialPosts(): BlogPost[] {
   return getScheduledEditorialPosts()
 }
 
+/**
+ * Editorial automation republishes the same ~18 titles under dated slugs.
+ * Sitemap and blog index should list each distinct article once (newest URL wins).
+ * Older dated URLs remain resolvable via getPublishedBlogPost — they are not deleted.
+ */
+function dedupePostsByTitleKeepingNewest(posts: BlogPost[]): BlogPost[] {
+  const byTitle = new Map<string, BlogPost>()
+
+  for (const post of posts) {
+    const key = post.title.trim().toLowerCase()
+    const existing = byTitle.get(key)
+    if (!existing) {
+      byTitle.set(key, post)
+      continue
+    }
+
+    const existingTime = new Date(existing.published_at ?? 0).getTime()
+    const postTime = new Date(post.published_at ?? 0).getTime()
+    if (postTime >= existingTime) {
+      byTitle.set(key, post)
+    }
+  }
+
+  return [...byTitle.values()].sort(
+    (a, b) =>
+      new Date(b.published_at ?? 0).getTime() -
+      new Date(a.published_at ?? 0).getTime(),
+  )
+}
+
 function mergePublishedPosts(supabasePosts: BlogPost[], limit: number) {
   const bySlug = new Map<string, BlogPost>()
 
@@ -57,13 +87,16 @@ function mergePublishedPosts(supabasePosts: BlogPost[], limit: number) {
     bySlug.set(post.slug, post)
   }
 
-  return [...bySlug.values()]
-    .sort(
-      (a, b) =>
-        new Date(b.published_at ?? 0).getTime() -
-        new Date(a.published_at ?? 0).getTime()
-    )
-    .slice(0, limit)
+  return dedupePostsByTitleKeepingNewest([...bySlug.values()]).slice(0, limit)
+}
+
+/** Newest published slug for a title — used as the canonical blog URL. */
+export async function getCanonicalBlogSlugForTitle(title: string) {
+  const posts = await getPublishedBlogPosts(200)
+  const match = posts.find(
+    (post) => post.title.trim().toLowerCase() === title.trim().toLowerCase(),
+  )
+  return match?.slug ?? null
 }
 
 export async function getPublishedBlogPosts(limit = 48) {

@@ -12,6 +12,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: route.priority,
   }))
 
+  // getPublishedBlogPosts dedupes by title so dated editorial republishes appear once.
   const posts = await getPublishedBlogPosts(100)
   const blogRoutes = posts.map((post) => ({
     url: absoluteUrl(`/blog/${post.slug}`),

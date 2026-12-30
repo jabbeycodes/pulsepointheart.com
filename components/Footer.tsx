@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import NewsletterForm from './NewsletterForm'
 import ClinicPhoneNumbers from './ClinicPhoneNumbers'
-import { CLINIC } from '@/lib/seo'
+import { CLINIC, SEDALIA_LOCATION } from '@/lib/seo'
 import { FOOTER_SERVICE_LINKS } from '@/lib/service-pathways'
 
 type FooterLink = {
@@ -23,6 +23,7 @@ const QUICK_LINKS: FooterLink[] = [
   { href: '/missouri-heart-center-transition', label: 'Former Missouri Heart Center' },
   { href: '/community-statement', label: 'Community Statement' },
   { href: '/locations/columbia-mo', label: 'Columbia, MO Location' },
+  { href: SEDALIA_LOCATION.path, label: 'Sedalia, MO Location' },
   { href: '/services', label: 'Services' },
   { href: CLINIC.patientPortalUrl, label: 'Patient Portal', external: true },
   { href: '/blog', label: 'Blog' },
@@ -219,11 +220,24 @@ export default function Footer() {
               <circle cx="12" cy="10" r="3" />
             </svg>
             <span>
+              Main office:
+              <br />
               1000 W Nifong Blvd
               <br />
               Bldg 2, Suite 120
               <br />
               Columbia, MO 65203
+              <br />
+              <Link href="/locations/columbia-mo" className="mt-1 inline-block text-wine hover:underline">
+                Columbia directions
+              </Link>
+              <br />
+              <span className="mt-2 block">
+                Also serving Sedalia on scheduled clinic days
+              </span>
+              <Link href={SEDALIA_LOCATION.path} className="mt-1 inline-block text-wine hover:underline">
+                Sedalia location details
+              </Link>
             </span>
           </div>
           <div className="flex items-start gap-2.5 text-[.82rem] font-medium leading-[1.5] text-charcoal/85">

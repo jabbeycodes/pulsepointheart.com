@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import Link from 'next/link'
 import GoldSquiggle from '@/components/home/GoldSquiggle'
 import {
@@ -9,6 +10,7 @@ import {
   TrustTechnologyIcon,
 } from '@/components/home/HomeIcons'
 import { HOME_TRUST_INDICATORS } from '@/lib/homepage-content'
+import { SEDALIA_LOCATION } from '@/lib/seo'
 
 const TRUST_ICONS = [
   TrustPhysicianIcon,
@@ -31,7 +33,7 @@ export default function Hero() {
           specialty care to help you live longer and healthier.
         </p>
 
-        <div className="mb-8 flex animate-fadeUp flex-col gap-3 [animation-delay:.25s] sm:flex-row">
+        <div className="mb-8 flex animate-fadeUp flex-col gap-3 [animation-delay:.25s] sm:flex-row sm:flex-wrap sm:items-center">
           <Link
             href="/book"
             className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-md bg-wine px-6 py-3 text-[.78rem] font-bold uppercase tracking-[1px] text-white transition-colors hover:bg-wine-light sm:w-auto sm:text-[.82rem]"
@@ -52,6 +54,12 @@ export default function Hero() {
           >
             Cardiologist in Columbia, MO →
           </Link>
+          <Link
+            href={SEDALIA_LOCATION.path}
+            className="text-center text-[.78rem] font-semibold text-wine underline-offset-2 hover:underline sm:text-left"
+          >
+            Cardiology in Sedalia, MO →
+          </Link>
         </div>
 
         <div className="grid max-w-[680px] animate-fadeUp grid-cols-2 gap-x-4 gap-y-7 border-t border-[#EEF1F5] pb-2 pt-6 [animation-delay:.35s] sm:grid-cols-4 lg:pb-0">
@@ -71,12 +79,14 @@ export default function Hero() {
         </div>
       </div>
 
-      <div className="mb-7 mt-10 aspect-[4/3] animate-fadeUp overflow-hidden rounded-lg bg-graybg shadow-card sm:mt-12 lg:order-2 lg:mb-0 lg:mt-0 lg:aspect-auto lg:h-[520px]">
-        <img
-          src="/assets/hero.png"
+      <div className="relative mb-7 mt-10 aspect-[4/3] animate-fadeUp overflow-hidden rounded-lg bg-graybg shadow-card sm:mt-12 lg:order-2 lg:mb-0 lg:mt-0 lg:aspect-auto lg:h-[520px]">
+        <Image
+          src="/assets/hero.jpg"
           alt="PulsePoint Clinic physician consulting with a patient"
-          className="h-full w-full object-cover object-center"
-          loading="eager"
+          fill
+          priority
+          sizes="(max-width: 1024px) 100vw, 48vw"
+          className="object-cover object-center"
         />
       </div>
     </section>
