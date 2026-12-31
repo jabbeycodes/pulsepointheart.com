@@ -4,7 +4,13 @@ import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import StickyMobileCta from '@/components/StickyMobileCta'
 import JsonLd from '@/components/JsonLd'
-import { CLINIC, absoluteUrl, buildBreadcrumbJsonLd, buildSpeakableWebPageJsonLd } from '@/lib/seo'
+import {
+  CLINIC,
+  SEDALIA_LOCATION,
+  absoluteUrl,
+  buildBreadcrumbJsonLd,
+  buildSpeakableWebPageJsonLd,
+} from '@/lib/seo'
 import { pageMeta } from '@/lib/page-metadata'
 
 export const metadata: Metadata = pageMeta(
@@ -13,7 +19,7 @@ export const metadata: Metadata = pageMeta(
   'PulsePoint Clinic — board-certified cardiologists at 1000 W Nifong Blvd, Columbia, MO 65203. Serving Boone County and Central Missouri. Call (573) 968-0800.',
 )
 
-const AREAS_SERVED = [
+const AREAS_SERVED: Array<{ name: string; text: string; href?: string }> = [
   {
     name: 'Columbia & Boone County',
     text: 'Our primary clinic is on Nifong Blvd in Columbia, convenient for patients across Boone County.',
@@ -33,6 +39,11 @@ const AREAS_SERVED = [
   {
     name: 'Moberly',
     text: 'Patients from Randolph County and north Central Missouri are welcome at our Columbia clinic.',
+  },
+  {
+    name: 'Sedalia & Pettis County',
+    text: 'Scheduled cardiology care is also available in Sedalia starting January 2027. Columbia remains the main full-time clinic.',
+    href: SEDALIA_LOCATION.path,
   },
   {
     name: 'Central Missouri',
@@ -226,6 +237,14 @@ export default function ColumbiaLocationPage() {
                 <article key={area.name} className="rounded-md bg-white p-5 shadow-card">
                   <h3 className="text-[1rem] font-bold text-charcoal">{area.name}</h3>
                   <p className="mt-2 text-[.84rem] leading-[1.6] text-muted">{area.text}</p>
+                  {area.href ? (
+                    <Link
+                      href={area.href}
+                      className="mt-3 inline-block text-[.82rem] font-semibold text-wine hover:underline"
+                    >
+                      Sedalia location details →
+                    </Link>
+                  ) : null}
                 </article>
               ))}
             </div>

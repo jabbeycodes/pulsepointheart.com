@@ -6,13 +6,13 @@ import StickyMobileCta from '@/components/StickyMobileCta'
 import ContactForm from '@/components/ContactForm'
 import ClinicPhoneNumbers from '@/components/ClinicPhoneNumbers'
 import HealowScheduleLink from '@/components/HealowScheduleLink'
-import { CLINIC } from '@/lib/seo'
+import { CLINIC, SEDALIA_LOCATION, sedaliaFullAddress } from '@/lib/seo'
 import { pageMeta } from '@/lib/page-metadata'
 
 export const metadata: Metadata = pageMeta(
   '/contact',
-  'Contact PulsePoint Clinic | Columbia, MO Cardiologist',
-  'Contact PulsePoint Clinic in Columbia, MO. Call our local office at (573) 968-0800 or toll-free (855) 785-7337, email the clinic, or send a secure administrative inquiry.',
+  'Contact PulsePoint Clinic | Columbia & Sedalia, MO',
+  'Contact PulsePoint Clinic in Columbia, MO, or ask about scheduled cardiology care in Sedalia. Call (573) 968-0800 or toll-free (855) 785-7337, email the clinic, or send a secure administrative inquiry.',
 )
 
 export default function ContactPage() {
@@ -89,7 +89,7 @@ export default function ContactPage() {
                     <circle cx="12" cy="10" r="3" />
                   </svg>
                   <div>
-                    <div className="font-semibold text-charcoal">Address</div>
+                    <div className="font-semibold text-charcoal">Main office (Columbia)</div>
                     <address className="not-italic leading-[1.6] text-muted">
                       1000 W Nifong Blvd<br />
                       Bldg 2, Suite 120<br />
@@ -104,11 +104,33 @@ export default function ContactPage() {
                 <div className="flex gap-3">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"
                     className="mt-[2px] h-4 w-4 flex-shrink-0 text-wine">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                  <div>
+                    <div className="font-semibold text-charcoal">Sedalia (scheduled care)</div>
+                    <address className="not-italic leading-[1.6] text-muted">
+                      {SEDALIA_LOCATION.buildingName}<br />
+                      {sedaliaFullAddress()}
+                    </address>
+                    <p className="mt-1 text-[.8rem] leading-[1.5] text-muted">
+                      Starting {SEDALIA_LOCATION.availabilityStart}. Call to check Sedalia
+                      appointment availability.
+                    </p>
+                    <Link href={SEDALIA_LOCATION.path} className="mt-2 inline-block text-[.82rem] font-semibold text-wine hover:underline">
+                      Sedalia location details
+                    </Link>
+                  </div>
+                </div>
+
+                <div className="flex gap-3">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"
+                    className="mt-[2px] h-4 w-4 flex-shrink-0 text-wine">
                     <circle cx="12" cy="12" r="10" />
                     <path d="M12 6v6l4 2" />
                   </svg>
                   <div>
-                    <div className="font-semibold text-charcoal">Hours</div>
+                    <div className="font-semibold text-charcoal">Hours (Columbia main office)</div>
                     <p className="leading-[1.6] text-muted">
                       {CLINIC.hoursDisplay}
                       <br />

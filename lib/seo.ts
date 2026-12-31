@@ -45,6 +45,8 @@ export const CLINIC = {
     'Ashland, MO',
     'Fulton, MO',
     'Moberly, MO',
+    'Sedalia, MO',
+    'Pettis County, MO',
     'Mid-Missouri',
     'Central Missouri',
   ],
@@ -60,6 +62,34 @@ export const CLINIC = {
     'Cardiac CT and calcium scoring',
     'Membership-based cardiology care',
   ],
+}
+
+/**
+ * Scheduled / visiting cardiology presence in Sedalia.
+ * Columbia remains the main full-time clinic — do not invent Sedalia hours or providers.
+ */
+export const SEDALIA_LOCATION = {
+  path: '/locations/sedalia-mo',
+  label: 'Sedalia, MO',
+  buildingName: 'Executive Center',
+  streetAddress: '121 E Broadway Blvd, Suite 100',
+  addressLocality: 'Sedalia',
+  addressRegion: 'MO',
+  postalCode: '65301',
+  addressCountry: 'US',
+  /** Public messaging for when scheduled care begins. */
+  availabilityStart: 'January 2027',
+  availabilityNote:
+    'Scheduled clinic days — call to check Sedalia appointment availability',
+  geo: {
+    // Approximate downtown Sedalia / Broadway corridor coordinates for maps schema.
+    latitude: 38.7047,
+    longitude: -93.2283,
+  },
+} as const
+
+export function sedaliaFullAddress() {
+  return `${SEDALIA_LOCATION.streetAddress}, ${SEDALIA_LOCATION.addressLocality}, ${SEDALIA_LOCATION.addressRegion} ${SEDALIA_LOCATION.postalCode}`
 }
 
 /** Plain-text both lines for form errors and short copy. */
@@ -99,6 +129,7 @@ export const PUBLIC_ROUTES = [
   { path: '/book', priority: 0.9, changeFrequency: 'weekly' as const },
   { path: '/contact', priority: 0.85, changeFrequency: 'monthly' as const },
   { path: '/locations/columbia-mo', priority: 0.9, changeFrequency: 'monthly' as const },
+  { path: '/locations/sedalia-mo', priority: 0.92, changeFrequency: 'monthly' as const },
   { path: '/cardiologist-columbia-mo', priority: 0.95, changeFrequency: 'monthly' as const },
   { path: '/missouri-heart-center-transition', priority: 0.94, changeFrequency: 'monthly' as const },
   { path: '/community-statement', priority: 0.95, changeFrequency: 'weekly' as const },
@@ -168,7 +199,7 @@ export function buildClinicJsonLd() {
         '@type': 'ContactPoint',
         telephone: CLINIC.localPhoneHref,
         contactType: 'local office',
-        areaServed: 'Columbia, MO',
+        areaServed: ['Columbia, MO', 'Sedalia, MO', 'Pettis County, MO', 'Central Missouri'],
         availableLanguage: 'English',
       },
       {

@@ -6,7 +6,14 @@ import Footer from '@/components/Footer'
 import StickyMobileCta from '@/components/StickyMobileCta'
 import JsonLd from '@/components/JsonLd'
 import { pageMeta } from '@/lib/page-metadata'
-import { CLINIC, buildBreadcrumbJsonLd, buildFaqJsonLd, buildPhysicianJsonLd } from '@/lib/seo'
+import {
+  CLINIC,
+  SEDALIA_LOCATION,
+  buildBreadcrumbJsonLd,
+  buildFaqJsonLd,
+  buildPhysicianJsonLd,
+  sedaliaFullAddress,
+} from '@/lib/seo'
 import { buildPhysicianPageMeta, getPhysicianFaqs } from '@/lib/physician-seo'
 import {
   PHYSICIANS,
@@ -166,7 +173,11 @@ export default async function PhysicianPage({ params }: PhysicianPageProps) {
                     PulsePoint Clinic in Columbia, Missouri
                   </Link>
                   , located at {fullAddress}. {physician.schemaName} serves patients throughout
-                  Boone County and Central Missouri.
+                  Boone County, Central Missouri, and communities such as{' '}
+                  <Link href={SEDALIA_LOCATION.path} className="font-semibold text-wine hover:underline">
+                    Sedalia and Pettis County
+                  </Link>
+                  {' '}through the Columbia main office and scheduled Sedalia clinic days.
                 </p>
 
                 <div className="mt-6 space-y-4 text-[.96rem] leading-[1.8] text-charcoal/75">
@@ -207,31 +218,43 @@ export default async function PhysicianPage({ params }: PhysicianPageProps) {
         <section className="bg-white px-5 py-12 sm:px-8 sm:py-16 lg:px-12 lg:py-[72px]">
           <div className="mx-auto max-w-6xl">
             <h2 className="font-display text-[1.8rem] font-bold leading-tight text-navy sm:text-[2.25rem]">
-              Practice location in Columbia, MO
+              Practice locations: Columbia &amp; Sedalia
             </h2>
             <div className="mt-3 h-[3px] w-12 rounded bg-wine" />
             <div className="mt-6 grid gap-6 lg:grid-cols-2">
               <div className="rounded-md border border-[#E5EAF0] bg-graybg p-5">
                 <p className="text-[.72rem] font-semibold uppercase tracking-[1.5px] text-wine">
-                  Current clinic
+                  Main clinic · Columbia
                 </p>
                 <p className="mt-2 text-[1rem] font-bold text-charcoal">{CLINIC.name}</p>
                 <p className="mt-2 text-[.92rem] leading-[1.7] text-muted">{fullAddress}</p>
                 <p className="mt-3 text-[.92rem] text-muted">
                   Phone:{' '}
-                  <a href={`tel:${CLINIC.phoneHref}`} className="font-semibold text-wine">
-                    {CLINIC.phoneDisplay}
+                  <a href={`tel:${CLINIC.localPhoneHref}`} className="font-semibold text-wine">
+                    {CLINIC.localPhoneDisplay}
                   </a>
                 </p>
                 <p className="mt-1 text-[.92rem] text-muted">
                   {CLINIC.hoursDisplay}. {CLINIC.hoursNote}.
+                </p>
+                <p className="mt-3 text-[.88rem] leading-[1.65] text-muted">
+                  Scheduled cardiology care is also available in Sedalia at{' '}
+                  {sedaliaFullAddress()} starting {SEDALIA_LOCATION.availabilityStart}. Call to
+                  check Sedalia appointment availability — specific clinic days are confirmed by
+                  the office.
                 </p>
                 <div className="mt-4 flex flex-wrap gap-3">
                   <Link
                     href="/locations/columbia-mo"
                     className="text-[.84rem] font-semibold text-wine hover:underline"
                   >
-                    Directions & location page →
+                    Columbia location →
+                  </Link>
+                  <Link
+                    href={SEDALIA_LOCATION.path}
+                    className="text-[.84rem] font-semibold text-wine hover:underline"
+                  >
+                    Sedalia location →
                   </Link>
                   <Link
                     href="/book"
@@ -325,8 +348,9 @@ export default async function PhysicianPage({ params }: PhysicianPageProps) {
               Ready to schedule with {physician.schemaName}?
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-[.94rem] leading-[1.7] text-white/80">
-              PulsePoint Clinic is accepting new patients in Columbia, Missouri. Call{' '}
-              {CLINIC.phoneDisplay} or request an appointment online.
+              PulsePoint Clinic is accepting new patients in Columbia, Missouri, and offers
+              scheduled cardiology care in Sedalia. Call {CLINIC.localPhoneDisplay} or request an
+              appointment online.
             </p>
             <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
               <Link

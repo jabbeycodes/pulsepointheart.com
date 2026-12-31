@@ -10,7 +10,12 @@ import BlogRelatedConditions from '@/components/BlogRelatedConditions'
 import BlogLocalSeo from '@/components/BlogLocalSeo'
 import { buildArticleJsonLd, buildBreadcrumbJsonLd } from '@/lib/seo'
 import { buildBlogPostMetaForSlug } from '@/lib/blog-seo'
-import { formatPostDate, getPublishedBlogPost, readingTime } from '@/lib/blog'
+import {
+  formatPostDate,
+  getCanonicalBlogSlugForTitle,
+  getPublishedBlogPost,
+  readingTime,
+} from '@/lib/blog'
 
 type BlogPostPageProps = {
   params: Promise<{
@@ -24,7 +29,9 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
 
   if (!post) return {}
 
-  return buildBlogPostMetaForSlug(post.slug, post.title, post.excerpt)
+  // Dated republishes keep their content URL but canonicalize to the newest title match.
+  const canonicalSlug = (await getCanonicalBlogSlugForTitle(post.title)) ?? post.slug
+  return buildBlogPostMetaForSlug(canonicalSlug, post.title, post.excerpt)
 }
 
 export default async function BlogPostPage({ params }: BlogPostPageProps) {
