@@ -176,7 +176,8 @@ export default async function PhysicianPage({ params }: PhysicianPageProps) {
                   Boone County, Central Missouri, and communities such as{' '}
                   <Link href={SEDALIA_LOCATION.path} className="font-semibold text-wine hover:underline">
                     Sedalia and Pettis County
-                  </Link>
+                  </Link>{' '}
+                  and Marshall
                   {' '}through the Columbia main office and scheduled Sedalia clinic days.
                 </p>
 
@@ -239,7 +240,8 @@ export default async function PhysicianPage({ params }: PhysicianPageProps) {
                 </p>
                 <p className="mt-3 text-[.88rem] leading-[1.65] text-muted">
                   Scheduled cardiology care is also available in Sedalia at{' '}
-                  {sedaliaFullAddress()} starting {SEDALIA_LOCATION.availabilityStart}. Call to
+                  {sedaliaFullAddress()} starting {SEDALIA_LOCATION.availabilityStart}, serving
+                  Sedalia and nearby Marshall. Call to
                   check Sedalia appointment availability — specific clinic days are confirmed by
                   the office.
                 </p>
@@ -349,7 +351,7 @@ export default async function PhysicianPage({ params }: PhysicianPageProps) {
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-[.94rem] leading-[1.7] text-white/80">
               PulsePoint Clinic is accepting new patients in Columbia, Missouri, and offers
-              scheduled cardiology care in Sedalia. Call {CLINIC.localPhoneDisplay} or request an
+              scheduled cardiology care in Sedalia for Sedalia and Marshall patients. Call {CLINIC.localPhoneDisplay} or request an
               appointment online.
             </p>
             <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">

@@ -47,6 +47,9 @@ export const CLINIC = {
     'Moberly, MO',
     'Sedalia, MO',
     'Pettis County, MO',
+    // Marshall has no PulsePoint office; patients there are served from Sedalia.
+    'Marshall, MO',
+    'Saline County, MO',
     'Mid-Missouri',
     'Central Missouri',
   ],
@@ -199,7 +202,7 @@ export function buildClinicJsonLd() {
         '@type': 'ContactPoint',
         telephone: CLINIC.localPhoneHref,
         contactType: 'local office',
-        areaServed: ['Columbia, MO', 'Sedalia, MO', 'Pettis County, MO', 'Central Missouri'],
+        areaServed: ['Columbia, MO', 'Sedalia, MO', 'Pettis County, MO', 'Marshall, MO', 'Saline County, MO', 'Central Missouri'],
         availableLanguage: 'English',
       },
       {

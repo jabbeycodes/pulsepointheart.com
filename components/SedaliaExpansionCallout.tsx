@@ -21,7 +21,8 @@ export default function SedaliaExpansionCallout() {
         <div className="my-4 h-[3px] w-12 rounded bg-wine" />
         <p className="max-w-3xl text-[.95rem] leading-[1.7] text-charcoal/85">
           Starting {SEDALIA_LOCATION.availabilityStart}, PulsePoint Clinic will see patients on
-          scheduled clinic days at {SEDALIA_LOCATION.buildingName}, {sedaliaFullAddress()}.
+          scheduled clinic days at {SEDALIA_LOCATION.buildingName}, {sedaliaFullAddress()}. Patients from nearby
+          Marshall are welcome too.
           Sedalia is visiting / scheduled care — our main office remains in Columbia. Call{' '}
           <a href={`tel:${CLINIC.localPhoneHref}`} className="font-semibold text-wine hover:underline">
             {CLINIC.localPhoneDisplay}

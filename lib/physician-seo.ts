@@ -32,7 +32,7 @@ export function getPhysicianFaqs(physician: PhysicianProfile): PhysicianFaq[] {
   return [
     {
       question: `Where does ${physician.schemaName} practice in Columbia, MO?`,
-      answer: `${physician.name} practices at PulsePoint Clinic, ${location}. PulsePoint is a physician-led cardiology practice serving Columbia, Boone County, Central Missouri, and Sedalia / Pettis County patients through the Columbia main office and scheduled Sedalia clinic days at ${sedaliaFullAddress()}.`,
+      answer: `${physician.name} practices at PulsePoint Clinic, ${location}. PulsePoint is a physician-led cardiology practice serving Columbia, Boone County, Central Missouri, and Sedalia / Pettis County and Marshall patients through the Columbia main office and scheduled Sedalia clinic days at ${sedaliaFullAddress()}.`,
     },
     {
       question: `How do I schedule an appointment with ${physician.schemaName}?`,

@@ -42,7 +42,7 @@ const AREAS_SERVED: Array<{ name: string; text: string; href?: string }> = [
   },
   {
     name: 'Sedalia & Pettis County',
-    text: 'Scheduled cardiology care is also available in Sedalia starting January 2027. Columbia remains the main full-time clinic.',
+    text: 'Scheduled cardiology care is also available in Sedalia starting January 2027, serving nearby Marshall as well. Columbia remains the main full-time clinic.',
     href: SEDALIA_LOCATION.path,
   },
   {

@@ -233,7 +233,7 @@ export default function Footer() {
               </Link>
               <br />
               <span className="mt-2 block">
-                Also serving Sedalia on scheduled clinic days
+                Scheduled clinic days in Sedalia, also serving nearby Marshall
               </span>
               <Link href={SEDALIA_LOCATION.path} className="mt-1 inline-block text-wine hover:underline">
                 Sedalia location details

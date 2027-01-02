@@ -114,8 +114,8 @@ export default function ContactPage() {
                       {sedaliaFullAddress()}
                     </address>
                     <p className="mt-1 text-[.8rem] leading-[1.5] text-muted">
-                      Starting {SEDALIA_LOCATION.availabilityStart}. Call to check Sedalia
-                      appointment availability.
+                      Starting {SEDALIA_LOCATION.availabilityStart}. Serves Sedalia and nearby
+                      Marshall. Call to check Sedalia appointment availability.
                     </p>
                     <Link href={SEDALIA_LOCATION.path} className="mt-2 inline-block text-[.82rem] font-semibold text-wine hover:underline">
                       Sedalia location details

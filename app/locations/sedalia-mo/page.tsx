@@ -19,13 +19,17 @@ import { FOOTER_SERVICE_LINKS } from '@/lib/service-pathways'
 export const metadata: Metadata = pageMeta(
   SEDALIA_LOCATION.path,
   'Cardiology Care in Sedalia, MO | PulsePoint Clinic',
-  'Cardiologist serving Sedalia and Pettis County, MO. PulsePoint Clinic offers scheduled cardiovascular care at Executive Center, 121 E Broadway Blvd, Suite 100, starting January 2027. Call (573) 968-0800.',
+  'Cardiologist serving Sedalia, Marshall, and Pettis County, MO. PulsePoint Clinic offers scheduled cardiovascular care at Executive Center, 121 E Broadway Blvd, Suite 100, Sedalia. Call (573) 968-0800.',
 )
 
 const SEDALIA_FAQS = [
   {
     question: 'Where is the Sedalia office?',
     answer: `PulsePoint Clinic sees patients in Sedalia at ${SEDALIA_LOCATION.buildingName}, ${sedaliaFullAddress()}. Columbia remains our main office at ${CLINIC.address.streetAddress}, ${CLINIC.address.addressLocality}, ${CLINIC.address.addressRegion} ${CLINIC.address.postalCode}.`,
+  },
+  {
+    question: 'Do you see patients from Marshall and Saline County?',
+    answer: `Yes. Patients from Marshall and Saline County are welcome at our nearby Sedalia location at ${SEDALIA_LOCATION.buildingName}, ${sedaliaFullAddress()}. Call ${CLINIC.localPhoneDisplay} to check appointment availability.`,
   },
   {
     question: 'How do I schedule a Sedalia appointment?',
@@ -100,6 +104,8 @@ export default function SedaliaLocationPage() {
       areaServed: [
         { '@type': 'City', name: 'Sedalia, MO' },
         { '@type': 'AdministrativeArea', name: 'Pettis County, MO' },
+        { '@type': 'City', name: 'Marshall, MO' },
+        { '@type': 'AdministrativeArea', name: 'Saline County, MO' },
         { '@type': 'Place', name: 'Central Missouri' },
       ],
       medicalSpecialty: 'Cardiology',
@@ -112,7 +118,7 @@ export default function SedaliaLocationPage() {
     buildSpeakableWebPageJsonLd({
       path: SEDALIA_LOCATION.path,
       name: 'Cardiology Care in Sedalia, MO | PulsePoint Clinic',
-      description: `Cardiologist serving Sedalia and Pettis County at ${fullAddress}. Call ${CLINIC.localPhoneDisplay}.`,
+      description: `Cardiologist serving Sedalia, Marshall, and Pettis County at ${fullAddress}. Call ${CLINIC.localPhoneDisplay}.`,
       cssSelectors: ['#location-intro', '#sedalia-contact'],
     }),
   ]
@@ -125,14 +131,15 @@ export default function SedaliaLocationPage() {
         <section className="bg-white px-5 py-12 sm:px-8 sm:py-16 lg:px-12 lg:py-[76px]">
           <div className="mx-auto max-w-6xl">
             <p className="mb-2 text-[.68rem] font-semibold uppercase tracking-[2.5px] text-gold">
-              Sedalia &amp; Pettis County, Missouri
+              Serving Sedalia, Marshall &amp; Pettis County
             </p>
             <h1 className="max-w-4xl font-display text-[2.2rem] font-bold leading-[1.12] text-charcoal sm:text-[3rem] lg:text-[3.3rem]">
               Cardiologist in Sedalia, MO
             </h1>
             <div className="my-5 h-[3px] w-12 rounded bg-wine" />
             <p id="location-intro" className="max-w-2xl text-[.98rem] leading-[1.75] text-muted">
-              PulsePoint Clinic is expanding access for Sedalia and Pettis County patients with
+              PulsePoint Clinic is expanding access for Sedalia, Marshall, and Pettis County
+              patients with
               scheduled cardiology care at {SEDALIA_LOCATION.buildingName}, {fullAddress},
               starting {SEDALIA_LOCATION.availabilityStart}. This is not a permanent full-time
               clinic — Columbia remains our main office. Call to check Sedalia appointment
@@ -238,13 +245,15 @@ export default function SedaliaLocationPage() {
         <section className="bg-white px-5 py-12 sm:px-8 sm:py-16 lg:px-12 lg:py-[72px]">
           <div className="mx-auto max-w-6xl">
             <h2 className="font-display text-[1.8rem] font-bold leading-tight text-charcoal sm:text-[2.25rem]">
-              Heart care for Sedalia &amp; Pettis County
+              Heart care for Sedalia, Marshall &amp; Pettis County
             </h2>
             <div className="mt-3 h-[3px] w-12 rounded bg-wine" />
             <p className="mt-6 max-w-3xl text-[.94rem] leading-[1.75] text-muted">
               Board-certified cardiologists at PulsePoint Clinic provide preventive cardiology,
               diagnostics, and comprehensive cardiovascular care for patients across Central
-              Missouri — including Sedalia and surrounding Pettis County communities. When a
+              Missouri — including Sedalia, surrounding Pettis County communities, and nearby
+              Marshall and Saline County. If you are looking for a cardiologist near Marshall,
+              MO, our Sedalia location is an option close to home. When a
               Sedalia clinic day is not available, patients are welcome at our Columbia main
               office.
             </p>
