@@ -1,9 +1,8 @@
 import Link from 'next/link'
-import { CLINIC, MARSHALL_LOCATION, SEDALIA_LOCATION, marshallFullAddress, sedaliaFullAddress } from '@/lib/seo'
+import { CLINIC, SEDALIA_LOCATION, sedaliaFullAddress } from '@/lib/seo'
 
-/** Homepage mention of scheduled care outside Columbia — sits below the hero, not inside it. */
+/** Homepage mention of scheduled Sedalia care — sits below the hero, not inside it. */
 export default function SedaliaExpansionCallout() {
-  const marshallAddress = marshallFullAddress()
   return (
     <section
       aria-labelledby="sedalia-expansion-heading"
@@ -17,32 +16,25 @@ export default function SedaliaExpansionCallout() {
           id="sedalia-expansion-heading"
           className="max-w-3xl font-display text-[1.65rem] font-bold leading-[1.2] text-navy sm:text-[2rem]"
         >
-          Cardiology care in Sedalia and Marshall, MO
+          Now scheduling cardiology care in Sedalia, MO
         </h2>
         <div className="my-4 h-[3px] w-12 rounded bg-wine" />
         <p className="max-w-3xl text-[.95rem] leading-[1.7] text-charcoal/85">
-          PulsePoint Clinic offers cardiology care on scheduled clinic days in Sedalia and
-          Marshall. Sedalia visits take place at {SEDALIA_LOCATION.buildingName},{' '}
-          {sedaliaFullAddress()}, starting {SEDALIA_LOCATION.availabilityStart}.
-          {marshallAddress ? ` Marshall visits take place at ${marshallAddress}.` : ''} Our main
-          office remains in Columbia. Call{' '}
+          Starting {SEDALIA_LOCATION.availabilityStart}, PulsePoint Clinic will see patients on
+          scheduled clinic days at {SEDALIA_LOCATION.buildingName}, {sedaliaFullAddress()}. Patients from nearby
+          Marshall are welcome too.
+          Sedalia is visiting / scheduled care — our main office remains in Columbia. Call{' '}
           <a href={`tel:${CLINIC.localPhoneHref}`} className="font-semibold text-wine hover:underline">
             {CLINIC.localPhoneDisplay}
           </a>{' '}
-          to check appointment availability.
+          to check Sedalia appointment availability.
         </p>
-        <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+        <div className="mt-7 flex flex-col gap-3 sm:flex-row">
           <Link
             href={SEDALIA_LOCATION.path}
             className="inline-flex min-h-[48px] items-center justify-center rounded-md bg-wine px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-wine-light"
           >
             Sedalia Location Details
-          </Link>
-          <Link
-            href={MARSHALL_LOCATION.path}
-            className="inline-flex min-h-[48px] items-center justify-center rounded-md bg-wine px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-wine-light"
-          >
-            Marshall Location Details
           </Link>
           <Link
             href="/locations/columbia-mo"

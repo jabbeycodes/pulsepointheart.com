@@ -47,6 +47,7 @@ export const CLINIC = {
     'Moberly, MO',
     'Sedalia, MO',
     'Pettis County, MO',
+    // Marshall has no PulsePoint office; patients there are served from Sedalia.
     'Marshall, MO',
     'Saline County, MO',
     'Mid-Missouri',
@@ -90,37 +91,6 @@ export const SEDALIA_LOCATION = {
   },
 } as const
 
-/**
- * Scheduled / visiting cardiology presence in Marshall.
- * Address and start date are unconfirmed: fill them in here and the Marshall page,
- * contact page, and homepage pick them up. A street address also enables the map
- * and the MedicalClinic schema, which needs a real address to be valid.
- */
-export const MARSHALL_LOCATION: {
-  path: string
-  label: string
-  addressLocality: string
-  addressRegion: string
-  addressCountry: string
-  buildingName?: string
-  streetAddress?: string
-  postalCode?: string
-  availabilityStart?: string
-} = {
-  path: '/locations/marshall-mo',
-  label: 'Marshall, MO',
-  addressLocality: 'Marshall',
-  addressRegion: 'MO',
-  addressCountry: 'US',
-}
-
-/** Returns null until a street address is confirmed, so callers never show a partial one. */
-export function marshallFullAddress(): string | null {
-  const { streetAddress, addressLocality, addressRegion, postalCode } = MARSHALL_LOCATION
-  if (!streetAddress) return null
-  return `${streetAddress}, ${addressLocality}, ${addressRegion}${postalCode ? ` ${postalCode}` : ''}`
-}
-
 export function sedaliaFullAddress() {
   return `${SEDALIA_LOCATION.streetAddress}, ${SEDALIA_LOCATION.addressLocality}, ${SEDALIA_LOCATION.addressRegion} ${SEDALIA_LOCATION.postalCode}`
 }
@@ -163,7 +133,6 @@ export const PUBLIC_ROUTES = [
   { path: '/contact', priority: 0.85, changeFrequency: 'monthly' as const },
   { path: '/locations/columbia-mo', priority: 0.9, changeFrequency: 'monthly' as const },
   { path: '/locations/sedalia-mo', priority: 0.92, changeFrequency: 'monthly' as const },
-  { path: '/locations/marshall-mo', priority: 0.92, changeFrequency: 'monthly' as const },
   { path: '/cardiologist-columbia-mo', priority: 0.95, changeFrequency: 'monthly' as const },
   { path: '/missouri-heart-center-transition', priority: 0.94, changeFrequency: 'monthly' as const },
   { path: '/community-statement', priority: 0.95, changeFrequency: 'weekly' as const },

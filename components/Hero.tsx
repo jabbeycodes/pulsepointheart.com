@@ -10,7 +10,7 @@ import {
   TrustTechnologyIcon,
 } from '@/components/home/HomeIcons'
 import { HOME_TRUST_INDICATORS } from '@/lib/homepage-content'
-import { MARSHALL_LOCATION, SEDALIA_LOCATION } from '@/lib/seo'
+import { SEDALIA_LOCATION } from '@/lib/seo'
 
 const TRUST_ICONS = [
   TrustPhysicianIcon,
@@ -59,12 +59,6 @@ export default function Hero() {
             className="text-center text-[.78rem] font-semibold text-wine underline-offset-2 hover:underline sm:text-left"
           >
             Cardiology in Sedalia, MO →
-          </Link>
-          <Link
-            href={MARSHALL_LOCATION.path}
-            className="text-center text-[.78rem] font-semibold text-wine underline-offset-2 hover:underline sm:text-left"
-          >
-            Cardiology in Marshall, MO →
           </Link>
         </div>
 

@@ -8,12 +8,10 @@ import JsonLd from '@/components/JsonLd'
 import { pageMeta } from '@/lib/page-metadata'
 import {
   CLINIC,
-  MARSHALL_LOCATION,
   SEDALIA_LOCATION,
   buildBreadcrumbJsonLd,
   buildFaqJsonLd,
   buildPhysicianJsonLd,
-  marshallFullAddress,
   sedaliaFullAddress,
 } from '@/lib/seo'
 import { buildPhysicianPageMeta, getPhysicianFaqs } from '@/lib/physician-seo'
@@ -116,7 +114,6 @@ export default async function PhysicianPage({ params }: PhysicianPageProps) {
     notFound()
   }
 
-  const marshallAddress = marshallFullAddress()
   const otherPhysicians = PHYSICIANS.filter((item) => item.slug !== physician.slug)
   const faqs = getPhysicianFaqs(physician)
   const fullAddress = `${CLINIC.address.streetAddress}, ${CLINIC.address.addressLocality}, ${CLINIC.address.addressRegion} ${CLINIC.address.postalCode}`
@@ -179,12 +176,9 @@ export default async function PhysicianPage({ params }: PhysicianPageProps) {
                   Boone County, Central Missouri, and communities such as{' '}
                   <Link href={SEDALIA_LOCATION.path} className="font-semibold text-wine hover:underline">
                     Sedalia and Pettis County
-                  </Link>
-                  {' '}and{' '}
-                  <Link href={MARSHALL_LOCATION.path} className="font-semibold text-wine hover:underline">
-                    Marshall and Saline County
-                  </Link>
-                  {' '}through the Columbia main office and PulsePoint&apos;s scheduled clinic days.
+                  </Link>{' '}
+                  and Marshall
+                  {' '}through the Columbia main office and scheduled Sedalia clinic days.
                 </p>
 
                 <div className="mt-6 space-y-4 text-[.96rem] leading-[1.8] text-charcoal/75">
@@ -225,7 +219,7 @@ export default async function PhysicianPage({ params }: PhysicianPageProps) {
         <section className="bg-white px-5 py-12 sm:px-8 sm:py-16 lg:px-12 lg:py-[72px]">
           <div className="mx-auto max-w-6xl">
             <h2 className="font-display text-[1.8rem] font-bold leading-tight text-navy sm:text-[2.25rem]">
-              Practice locations: Columbia, Sedalia &amp; Marshall
+              Practice locations: Columbia &amp; Sedalia
             </h2>
             <div className="mt-3 h-[3px] w-12 rounded bg-wine" />
             <div className="mt-6 grid gap-6 lg:grid-cols-2">
@@ -246,9 +240,10 @@ export default async function PhysicianPage({ params }: PhysicianPageProps) {
                 </p>
                 <p className="mt-3 text-[.88rem] leading-[1.65] text-muted">
                   Scheduled cardiology care is also available in Sedalia at{' '}
-                  {sedaliaFullAddress()} starting {SEDALIA_LOCATION.availabilityStart}, and in
-                  Marshall{marshallAddress ? ` at ${marshallAddress}` : ''}. Call to check
-                  appointment availability — specific clinic days are confirmed by the office.
+                  {sedaliaFullAddress()} starting {SEDALIA_LOCATION.availabilityStart}, serving
+                  Sedalia and nearby Marshall. Call to
+                  check Sedalia appointment availability — specific clinic days are confirmed by
+                  the office.
                 </p>
                 <div className="mt-4 flex flex-wrap gap-3">
                   <Link
@@ -262,12 +257,6 @@ export default async function PhysicianPage({ params }: PhysicianPageProps) {
                     className="text-[.84rem] font-semibold text-wine hover:underline"
                   >
                     Sedalia location →
-                  </Link>
-                  <Link
-                    href={MARSHALL_LOCATION.path}
-                    className="text-[.84rem] font-semibold text-wine hover:underline"
-                  >
-                    Marshall location →
                   </Link>
                   <Link
                     href="/book"
@@ -362,7 +351,7 @@ export default async function PhysicianPage({ params }: PhysicianPageProps) {
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-[.94rem] leading-[1.7] text-white/80">
               PulsePoint Clinic is accepting new patients in Columbia, Missouri, and offers
-              scheduled cardiology care in Sedalia and Marshall. Call {CLINIC.localPhoneDisplay} or request an
+              scheduled cardiology care in Sedalia for Sedalia and Marshall patients. Call {CLINIC.localPhoneDisplay} or request an
               appointment online.
             </p>
             <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
