@@ -6,6 +6,7 @@ import StickyMobileCta from '@/components/StickyMobileCta'
 import JsonLd from '@/components/JsonLd'
 import {
   CLINIC,
+  MARSHALL_LOCATION,
   SEDALIA_LOCATION,
   absoluteUrl,
   buildBreadcrumbJsonLd,
@@ -19,7 +20,7 @@ export const metadata: Metadata = pageMeta(
   'PulsePoint Clinic — board-certified cardiologists at 1000 W Nifong Blvd, Columbia, MO 65203. Serving Boone County and Central Missouri. Call (573) 968-0800.',
 )
 
-const AREAS_SERVED: Array<{ name: string; text: string; href?: string }> = [
+const AREAS_SERVED: Array<{ name: string; text: string; href?: string; linkLabel?: string }> = [
   {
     name: 'Columbia & Boone County',
     text: 'Our primary clinic is on Nifong Blvd in Columbia, convenient for patients across Boone County.',
@@ -44,6 +45,13 @@ const AREAS_SERVED: Array<{ name: string; text: string; href?: string }> = [
     name: 'Sedalia & Pettis County',
     text: 'Scheduled cardiology care is also available in Sedalia starting January 2027. Columbia remains the main full-time clinic.',
     href: SEDALIA_LOCATION.path,
+    linkLabel: 'Sedalia location details →',
+  },
+  {
+    name: 'Marshall & Saline County',
+    text: 'Scheduled cardiology care is also available in Marshall. Columbia remains the main full-time clinic.',
+    href: MARSHALL_LOCATION.path,
+    linkLabel: 'Marshall location details →',
   },
   {
     name: 'Central Missouri',
@@ -242,7 +250,7 @@ export default function ColumbiaLocationPage() {
                       href={area.href}
                       className="mt-3 inline-block text-[.82rem] font-semibold text-wine hover:underline"
                     >
-                      Sedalia location details →
+                      {area.linkLabel}
                     </Link>
                   ) : null}
                 </article>

@@ -15,6 +15,7 @@ export const GOOGLE_INDEXING_PRIORITY_URLS = [
   '/conditions/diabetes-and-heart-disease',
   '/locations/columbia-mo',
   '/locations/sedalia-mo',
+  '/locations/marshall-mo',
   '/book',
   '/services/preventive-cardiology',
   '/conditions',

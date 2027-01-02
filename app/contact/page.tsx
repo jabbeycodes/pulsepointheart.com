@@ -6,16 +6,17 @@ import StickyMobileCta from '@/components/StickyMobileCta'
 import ContactForm from '@/components/ContactForm'
 import ClinicPhoneNumbers from '@/components/ClinicPhoneNumbers'
 import HealowScheduleLink from '@/components/HealowScheduleLink'
-import { CLINIC, SEDALIA_LOCATION, sedaliaFullAddress } from '@/lib/seo'
+import { CLINIC, MARSHALL_LOCATION, SEDALIA_LOCATION, marshallFullAddress, sedaliaFullAddress } from '@/lib/seo'
 import { pageMeta } from '@/lib/page-metadata'
 
 export const metadata: Metadata = pageMeta(
   '/contact',
-  'Contact PulsePoint Clinic | Columbia & Sedalia, MO',
-  'Contact PulsePoint Clinic in Columbia, MO, or ask about scheduled cardiology care in Sedalia. Call (573) 968-0800 or toll-free (855) 785-7337, email the clinic, or send a secure administrative inquiry.',
+  'Contact PulsePoint Clinic | Columbia, Sedalia & Marshall, MO',
+  'Contact PulsePoint Clinic in Columbia, MO, or ask about scheduled cardiology care in Sedalia or Marshall. Call (573) 968-0800 or toll-free (855) 785-7337, email the clinic, or send a secure administrative inquiry.',
 )
 
 export default function ContactPage() {
+  const marshallAddress = marshallFullAddress()
   return (
     <>
       <Navbar />
@@ -119,6 +120,30 @@ export default function ContactPage() {
                     </p>
                     <Link href={SEDALIA_LOCATION.path} className="mt-2 inline-block text-[.82rem] font-semibold text-wine hover:underline">
                       Sedalia location details
+                    </Link>
+                  </div>
+                </div>
+
+                <div className="flex gap-3">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"
+                    className="mt-[2px] h-4 w-4 flex-shrink-0 text-wine">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                  <div>
+                    <div className="font-semibold text-charcoal">Marshall (scheduled care)</div>
+                    {marshallAddress ? (
+                      <address className="not-italic leading-[1.6] text-muted">
+                        {MARSHALL_LOCATION.buildingName ? <>{MARSHALL_LOCATION.buildingName}<br /></> : null}
+                        {marshallAddress}
+                      </address>
+                    ) : null}
+                    <p className="mt-1 text-[.8rem] leading-[1.5] text-muted">
+                      {MARSHALL_LOCATION.availabilityStart ? `Starting ${MARSHALL_LOCATION.availabilityStart}. ` : ''}
+                      Call to check Marshall appointment availability.
+                    </p>
+                    <Link href={MARSHALL_LOCATION.path} className="mt-2 inline-block text-[.82rem] font-semibold text-wine hover:underline">
+                      Marshall location details
                     </Link>
                   </div>
                 </div>

@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import NewsletterForm from './NewsletterForm'
 import ClinicPhoneNumbers from './ClinicPhoneNumbers'
-import { CLINIC, SEDALIA_LOCATION } from '@/lib/seo'
+import { CLINIC, MARSHALL_LOCATION, SEDALIA_LOCATION } from '@/lib/seo'
 import { FOOTER_SERVICE_LINKS } from '@/lib/service-pathways'
 
 type FooterLink = {
@@ -24,6 +24,7 @@ const QUICK_LINKS: FooterLink[] = [
   { href: '/community-statement', label: 'Community Statement' },
   { href: '/locations/columbia-mo', label: 'Columbia, MO Location' },
   { href: SEDALIA_LOCATION.path, label: 'Sedalia, MO Location' },
+  { href: MARSHALL_LOCATION.path, label: 'Marshall, MO Location' },
   { href: '/services', label: 'Services' },
   { href: CLINIC.patientPortalUrl, label: 'Patient Portal', external: true },
   { href: '/blog', label: 'Blog' },
@@ -233,10 +234,14 @@ export default function Footer() {
               </Link>
               <br />
               <span className="mt-2 block">
-                Also serving Sedalia on scheduled clinic days
+                Also serving Sedalia and Marshall on scheduled clinic days
               </span>
               <Link href={SEDALIA_LOCATION.path} className="mt-1 inline-block text-wine hover:underline">
                 Sedalia location details
+              </Link>
+              <br />
+              <Link href={MARSHALL_LOCATION.path} className="mt-1 inline-block text-wine hover:underline">
+                Marshall location details
               </Link>
             </span>
           </div>

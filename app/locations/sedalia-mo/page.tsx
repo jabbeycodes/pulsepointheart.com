@@ -59,6 +59,7 @@ const SERVICE_LINKS = [
   { href: '/physicians', label: 'Our Cardiologists' },
   { href: '/patient-info', label: 'Patient FAQs' },
   { href: '/locations/columbia-mo', label: 'Columbia Main Office' },
+  { href: '/locations/marshall-mo', label: 'Cardiology in Marshall, MO' },
 ]
 
 export default function SedaliaLocationPage() {
